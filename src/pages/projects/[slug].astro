@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, type, description, image, imageAlt, tags, urls, status, role } = project.data;
+const { title, description, image, imageAlt, tags, urls, status, role } = project.data;
 
 const basePath = import.meta.env.BASE_URL;
 const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
@@ -31,9 +31,11 @@ const hasLinks = Boolean(urls && Object.values(urls).some(Boolean));
 
       <!-- Header -->
       <div class="surface-soft mb-8 px-8 py-8">
-        <div class="flex items-center gap-3 mb-4">
-          <ProjectBadges type={type} status={status} />
-        </div>
+        {status === 'archived' && (
+          <div class="flex items-center gap-3 mb-4">
+            <ProjectBadges status={status} />
+          </div>
+        )}
         <h1 class="text-4xl font-bold text-gray-900 mb-4">{title}</h1>
         <p class="text-xl text-gray-600">{description}</p>
         {role && (

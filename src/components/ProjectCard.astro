@@ -7,7 +7,6 @@ type ProjectData = CollectionEntry<'projects'>['data'];
 
 export interface Props {
   title: string;
-  type: ProjectData['type'];
   description: string;
   image?: string;
   imageAlt?: string;
@@ -17,18 +16,20 @@ export interface Props {
   slug: string;
 }
 
-const { title, type, description, image, imageAlt, tags = [], urls, status, slug } = Astro.props;
+const { title, description, image, imageAlt, tags = [], urls, status, slug } = Astro.props;
 const basePath = import.meta.env.BASE_URL;
 const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
 ---
 
 <div class="card group flex h-full flex-col overflow-hidden p-5">
-  <div class="flex items-start justify-between mb-3">
-    <div class="flex items-center space-x-2">
-      <ProjectBadges type={type} status={status} />
+  {status === 'archived' && (
+    <div class="flex items-start justify-between mb-3">
+      <div class="flex items-center space-x-2">
+        <ProjectBadges status={status} />
+      </div>
     </div>
-  </div>
-  
+  )}
+
   {image && (
     <div class="aspect-w-16 aspect-h-9 mb-4 overflow-hidden rounded-[1.25rem] bg-sage-100/70">
       <img 
