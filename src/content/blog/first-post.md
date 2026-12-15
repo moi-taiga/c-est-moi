@@ -1,8 +1,8 @@
 ---
-title: "First Blog Post"
+title: "A place to start"
 date: 2026-04-10
-description: "Maybe some day I will write a blog post..."
+description: "A short introduction to this site and what I plan to share here."
 tags: ["update", "life", "thoughts"]
 ---
 
-Welcome to my new personal website! I'll be sharing updates about my research, coding pipelines, and climbing adventures here.
+This is the home for occasional notes on my research, the tools I build and the time I spend in the mountains.

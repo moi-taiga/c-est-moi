@@ -1,7 +1,7 @@
 ---
 title: "Generative Autoencoder for Single-Cell Transcriptomic Data"
 type: "tool"
-description: "Adapting a variational autoencoder from the Alan Turing Institute to scRNA-seq data, to generate novel transcriptomic profiles that could inform cell engineering experiments."
+description: "Adapting a variational autoencoder from the Alan Turing Institute to generate transcriptomic profiles from scRNA-seq data."
 status: "active"
 role: "Collaborative developer"
 order: 2
@@ -14,8 +14,8 @@ tags:
   - "machine learning"
 ---
 
-I adapted AffinityVAE, a variational autoencoder (VAE) originally designed at the Alan Turing Institute, to handle single-cell RNA sequencing (scRNA-seq) data. The adapted model learns a representation of each cell and can generate novel transcriptomic profiles, which could inform cell engineering experiments.
+I adapted AffinityVAE, a variational autoencoder (VAE) created at the Alan Turing Institute, to work with single-cell RNA sequencing (scRNA-seq) data. The model learns a representation of each cell and can generate new transcriptomic profiles that may inform cell engineering experiments.
 
-Synthesised profiles like these can also support hypothesis generation and help address data scarcity in genomics research.
+These synthetic profiles could support hypothesis generation and help with data scarcity in genomics research.
 
 This work is not yet published. The original AffinityVAE model is described in [the AffinityVAE paper](https://doi.org/10.1007/978-3-031-91721-9_12).

@@ -1,7 +1,7 @@
 ---
 title: "taxMyPhage: Automated Taxonomy of dsDNA Phage Genomes at the Species Level"
 type: "tool"
-description: "A pipeline to identify and classify novel bacteriophages, automating the taxonomy of dsDNA phage genomes at the species level."
+description: "A pipeline that automates the identification and species-level taxonomy of dsDNA phage genomes."
 status: "active"
 role: "Collaborative developer"
 order: 4
@@ -9,6 +9,6 @@ urls:
   paper: "https://doi.org/10.1089/phage.2024.0050"
 ---
 
-Development of computational methods to accurately identify and classify novel bacteriophages, aiding in the discovery of candidates for phage therapy and microbiome engineering.
+taxMyPhage identifies and classifies new bacteriophages, helping researchers find candidates for phage therapy and microbiome engineering.
 
-I developed and tested the taxMyPhage pipeline, which has since been automated.
+I developed and tested the pipeline, which has since been automated.
