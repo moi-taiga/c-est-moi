@@ -1,12 +1,23 @@
 ---
-// Hero section for Moi's personal portfolio
+import { Image } from 'astro:assets';
+import leadClimb from '../assets/climbing/lead-climb.jpg';
+
 const baseUrl = import.meta.env.BASE_URL;
 const basePath = baseUrl.endsWith('/') ? baseUrl : baseUrl + '/';
 ---
 
 <section class="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-sage-600">
   <div class="absolute inset-0 z-0">
-    <div class="h-full w-full bg-[radial-gradient(circle_at_top_left,rgba(233,245,219,0.45),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.12),transparent_26%),linear-gradient(135deg,#718355_0%,#87986a_48%,#97a97c_100%)]"></div>
+    <Image
+      src={leadClimb}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full scale-105 object-cover blur-xs"
+      style="object-position: 50% 20%"
+    />
     <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(54,64,42,0.08),rgba(54,64,42,0.58))]"></div>
     <svg class="absolute -right-10 top-24 hidden h-72 w-72 text-white/30 xl:block" viewBox="0 0 220 220" fill="none" aria-hidden="true">
       <path d="M78 54L46 110L78 166" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
