@@ -10,7 +10,8 @@ Shared agent instructions and skills live in [`.agents/`](.agents/README.md).
 
 ## Project notes
 
-- **Contact form**: submits to Formspree because GitHub Pages is static. Read [`.agents/instructions/contact-form.md`](.agents/instructions/contact-form.md) before changing `src/pages/contact.astro`.
+- **Contact form**: submits to Formspree because GitHub Pages is static. Read [`.agents/instructions/contact-form.md`](.agents/instructions/contact-form.md) before changing `src/views/ContactPage.astro`.
+- **Languages**: the site is in English and Spanish, with an EN · ES toggle in the header. Page copy lives in `src/i18n/`, not in the markup. Read [`.agents/instructions/i18n.md`](.agents/instructions/i18n.md) before adding or changing user-facing text, pages, or internal links.
 - **Deployment and PR previews**: GitHub Pages serves the `gh-pages` branch; every PR gets a preview at `/c-est-moi/pr-preview/pr-<number>/`. Read [`.agents/instructions/pr-previews.md`](.agents/instructions/pr-previews.md) before changing `.github/workflows/`, `base` in `astro.config.mjs`, or `public/CNAME`.
 
 ## Skills

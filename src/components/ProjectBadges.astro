@@ -1,16 +1,20 @@
 ---
 // "Archived" badge shown on project cards and project pages
 import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/config';
+import { useTranslations } from '../i18n/utils';
 
 type ProjectData = CollectionEntry<'projects'>['data'];
 
 interface Props {
   status?: ProjectData['status'];
+  lang: Lang;
 }
 
-const { status } = Astro.props;
+const { status, lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 {status === 'archived' && (
-  <span class="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800">archived</span>
+  <span class="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800">{t('project.archived')}</span>
 )}

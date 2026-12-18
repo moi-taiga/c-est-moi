@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectPage from '../../../views/ProjectPage.astro';
+import { getProjectPaths } from '../../../lib/projects';
+
+export const getStaticPaths = getProjectPaths;
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+---
+
+<ProjectPage lang="es" project={project} />

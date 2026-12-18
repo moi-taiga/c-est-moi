@@ -7,3 +7,12 @@ export async function getSortedProjects() {
     (a, b) => (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER),
   );
 }
+
+/** Static paths for the project pages: one per project, in every language. */
+export async function getProjectPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}

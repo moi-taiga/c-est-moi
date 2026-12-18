@@ -3,6 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import ProjectBadges from './ProjectBadges.astro';
 import ProjectLinks from './ProjectLinks.astro';
 import ProjectIcon from './ProjectIcon.astro';
+import type { Lang } from '../i18n/config';
+import { localeUrl } from '../i18n/utils';
 
 type ProjectData = CollectionEntry<'projects'>['data'];
 
@@ -16,9 +18,12 @@ export interface Props {
   urls?: ProjectData['urls'];
   status?: ProjectData['status'];
   slug: string;
+  lang: Lang;
 }
 
-const { title, description, image, imageAlt, icon, tags = [], urls, status, slug } = Astro.props;
+const { title, description, image, imageAlt, icon, tags = [], urls, status, slug, lang } = Astro.props;
+// Project write-ups are only in English, so mark them as such on other-language pages
+const contentLang = lang === 'en' ? undefined : 'en';
 const basePath = import.meta.env.BASE_URL;
 const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
 ---
@@ -27,7 +32,7 @@ const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
   {status === 'archived' && (
     <div class="flex items-start justify-between mb-3">
       <div class="flex items-center space-x-2">
-        <ProjectBadges status={status} />
+        <ProjectBadges status={status} lang={lang} />
       </div>
     </div>
   )}
@@ -37,6 +42,7 @@ const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
       <img 
         src={`${baseUrl}${image.replace(/^\//, '')}`} 
         alt={imageAlt || title}
+        lang={contentLang}
         class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-300"
       />
     </div>
@@ -48,11 +54,11 @@ const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
     </div>
   )}
 
-  <h3 class="text-lg font-semibold text-gray-900 mb-2 group-hover:text-sage-600 transition-colors duration-200">
-    <a href={`${baseUrl}projects/${slug}/`}>{title}</a>
+  <h3 lang={contentLang} class="text-lg font-semibold text-gray-900 mb-2 group-hover:text-sage-600 transition-colors duration-200">
+    <a href={localeUrl(lang, `projects/${slug}/`)}>{title}</a>
   </h3>
   
-  <p class="mb-4 grow text-sm leading-relaxed text-gray-600">
+  <p lang={contentLang} class="mb-4 grow text-sm leading-relaxed text-gray-600">
     {description}
   </p>
   
@@ -68,6 +74,6 @@ const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
   )}
   
   <div class="mt-auto flex flex-wrap gap-3 border-t border-sage-200/80 pt-4">
-    <ProjectLinks urls={urls} size="sm" />
+    <ProjectLinks urls={urls} size="sm" lang={lang} />
   </div>
 </div>

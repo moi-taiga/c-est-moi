@@ -1,7 +1,15 @@
 ---
+import type { Lang } from '../i18n/config';
+import { localeUrl, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
-const basePath = import.meta.env.BASE_URL;
-const contactUrl = basePath.endsWith('/') ? `${basePath}contact/` : `${basePath}/contact/`;
+const contactUrl = localeUrl(lang, 'contact/');
 ---
 
 <footer class="border-t border-sage-200 bg-[rgba(248,251,244,0.94)]">
@@ -11,13 +19,13 @@ const contactUrl = basePath.endsWith('/') ? `${basePath}contact/` : `${basePath}
       <div class="text-center mb-8">
         <h3 class="text-lg font-semibold text-gray-900 mb-4">Moi</h3>
         <p class="text-gray-600 mb-1">
-          Computational Biologist, Research Software Engineer &amp; Rock Climbing Instructor
+          {t('footer.tagline')}
         </p>
         
         <!-- Contact -->
         <p class="text-gray-600 mb-4 mt-6">
           <a href={contactUrl} class="hover:text-sage-600 transition-colors duration-200">
-            Contact me
+            {t('footer.contact')}
           </a>
         </p>
         
@@ -54,10 +62,10 @@ const contactUrl = basePath.endsWith('/') ? `${basePath}contact/` : `${basePath}
       <!-- Bottom Bar -->
       <div class="border-t border-sage-200 pt-6 text-center flex flex-col sm:flex-row justify-between items-center px-4">
         <p class="text-gray-500 text-sm mb-2 sm:mb-0">
-          © {currentYear} Moi. All rights reserved.
+          © {currentYear} Moi. {t('footer.rights')}
         </p>
         <p class="text-gray-500 text-sm">
-          Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-sage-600 hover:text-sage-400 transition-colors duration-200">Astro</a>
+          {t('footer.builtWith')} <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-sage-600 hover:text-sage-400 transition-colors duration-200">Astro</a>
         </p>
       </div>
     </div>
