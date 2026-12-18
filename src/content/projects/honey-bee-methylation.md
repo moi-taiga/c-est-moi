@@ -2,6 +2,7 @@
 title: "DNA Methylation Analysis in Bees"
 type: "dataset"
 description: "Processing genomic and methylomic sequencing data for a study of honey bee traits."
+icon: "methylation"
 status: "active"
 role: "Collaborative developer"
 order: 3

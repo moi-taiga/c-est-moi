@@ -234,7 +234,8 @@
   body {
     color: #2e3723;
     background:
-      radial-gradient(circle at top left, rgba(233, 245, 219, 0.95), transparent 34%),
+      /* Fixed-size glow: the page box now grows with the content, so a percentage would balloon on long pages. */
+      radial-gradient(circle 600px at top left, rgba(233, 245, 219, 0.95), transparent),
       linear-gradient(180deg, #f8fbf4 0%, #fdfdf9 36%, #eef5e5 100%);
   }
   

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContourBackground from '../components/ContourBackground.astro';
 import { getSortedProjects } from '../lib/projects';
 import type { Lang } from '../i18n/config';
 import {
@@ -33,6 +34,7 @@ const glued = (detail: string) => ` — ${detail}`.replaceAll(' ', '\u00a0');
 ---
 
 <BaseLayout title={copy.title} lang={lang}>
+  <ContourBackground />
   <div class="container-custom py-16">
     <div class="max-w-5xl mx-auto space-y-8">
       <div class="surface-soft relative overflow-hidden p-8 md:p-10">

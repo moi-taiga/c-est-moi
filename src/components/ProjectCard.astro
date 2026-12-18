@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import ProjectBadges from './ProjectBadges.astro';
 import ProjectLinks from './ProjectLinks.astro';
+import ProjectIcon from './ProjectIcon.astro';
 import type { Lang } from '../i18n/config';
 import { localeUrl } from '../i18n/utils';
 
@@ -12,6 +13,7 @@ export interface Props {
   description: string;
   image?: string;
   imageAlt?: string;
+  icon?: ProjectData['icon'];
   tags?: string[];
   urls?: ProjectData['urls'];
   status?: ProjectData['status'];
@@ -19,7 +21,7 @@ export interface Props {
   lang: Lang;
 }
 
-const { title, description, image, imageAlt, tags = [], urls, status, slug, lang } = Astro.props;
+const { title, description, image, imageAlt, icon, tags = [], urls, status, slug, lang } = Astro.props;
 // Project write-ups are only in English, so mark them as such on other-language pages
 const contentLang = lang === 'en' ? undefined : 'en';
 const basePath = import.meta.env.BASE_URL;
@@ -45,7 +47,13 @@ const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
       />
     </div>
   )}
-  
+
+  {!image && icon && (
+    <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-sage-100 text-sage-700">
+      <ProjectIcon name={icon} class="h-9 w-9" strokeWidth={3.6} />
+    </div>
+  )}
+
   <h3 lang={contentLang} class="text-lg font-semibold text-gray-900 mb-2 group-hover:text-sage-600 transition-colors duration-200">
     <a href={localeUrl(lang, `projects/${slug}/`)}>{title}</a>
   </h3>

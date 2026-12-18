@@ -82,7 +82,7 @@ export const education: Entry[] = [
     },
     related: [
       { label: same('PathPinpointR'), slug: 'pseudotime-prediction' },
-      { label: { en: 'Generative autoencoder', es: 'Autocodificador generativo' }, slug: 'novel-gene-expression' },
+      { label: { en: 'Generative variational autoencoder', es: 'Autocodificador variacional generativo' }, slug: 'novel-gene-expression' },
     ],
   },
   {
