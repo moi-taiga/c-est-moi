@@ -1,7 +1,7 @@
 ---
 title: "PathPinpointR: Predicting the progression of sc-RNAseq samples through reference trajectories"
 type: "tool"
-description: "A lightweight R package for predicting and comparing positions of scRNA-seq samples along reference biological trajectories using switching-gene events."
+description: "A lightweight R package that places scRNA-seq samples along reference biological trajectories using switching-gene events."
 icon: "trajectory"
 status: "active"
 role: "Sole developer"
@@ -16,10 +16,10 @@ tags:
   - "trajectory inference"
 ---
 
-Single-cell RNA sequencing (scRNA-seq) has transformed our ability to analyse cellular heterogeneity, enabling detailed mapping of cellular progression. Trajectory inference tools construct trajectories from scRNA-seq data, facilitating the tracing of cellular progression through developmental pathways.
+Single-cell RNA sequencing (scRNA-seq) can show how cells change through a developmental process, but it is often computationally intensive to place new samples on an existing trajectory.
 
-PathPinpointR (PPR) is a lightweight and user-friendly R package developed to predict and compare the positions of scRNA-seq samples along reference biological trajectories, such as those created from large cell atlas projects. PPR utilises sets of switching-gene events from reference trajectories as indicators of cellular progression. By applying these positional indicators to query datasets, each cell can be accurately assigned a pseudo-time value, providing predictive insight into its position along a trajectory. This information can be used to stage cells within an established developmental process, or to evaluate how different patient samples compare when mapped onto reference disease or drug response trajectories.
+PathPinpointR (PPR) is a lightweight R package for placing query cells along reference trajectories built from large cell atlases. It uses switching-gene events as positional markers, then assigns each cell a pseudotime value. This makes it possible to stage cells within a known process and compare how samples behave along disease or treatment trajectories.
 
-I designed, implemented, and deployed PathPinpointR as its sole developer during my doctorate.
+During my doctorate, I designed, implemented and released PathPinpointR, with guidance from my supervisor, Owen Rackham.
 
 PathPinpointR is available at [https://github.com/moi-taiga/PathPinpointR](https://github.com/moi-taiga/PathPinpointR).
