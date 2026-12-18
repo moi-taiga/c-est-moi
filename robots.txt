@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://c-est-moi.com/c-est-moi/sitemap-index.xml
