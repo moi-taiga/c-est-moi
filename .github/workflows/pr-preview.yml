@@ -1,0 +1,47 @@
+name: PR Preview
+
+# Builds each pull request and publishes it to `pr-preview/pr-<number>/` on the gh-pages
+# branch, then comments the preview link on the PR. The preview is removed when the PR is
+# merged or closed. See .agents/instructions/pr-previews.md.
+
+on:
+  pull_request:
+    types: [ opened, reopened, synchronize, closed ]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: github.event.action != 'closed'
+        run: npm ci
+
+      - name: Build
+        if: github.event.action != 'closed'
+        run: npm run build
+        env:
+          BASE_PATH: /c-est-moi/pr-preview/pr-${{ github.event.number }}/
+          PUBLIC_PR_PREVIEW: 'true'
+
+      - name: Deploy or remove preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
