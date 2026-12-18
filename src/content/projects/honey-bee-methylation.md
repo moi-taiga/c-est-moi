@@ -7,6 +7,9 @@ role: "Collaborative developer"
 order: 3
 urls:
   paper: "https://doi.org/10.1038/s41437-023-00591-z"
+tags:
+  - "High Performance Computing"
+  - "Bash"
 ---
 
 This project examined how DNA methylation contributes to behaviour and development in honey bees, and how environmental factors can shape gene expression and phenotype.
