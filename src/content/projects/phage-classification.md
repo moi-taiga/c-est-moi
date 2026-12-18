@@ -11,7 +11,7 @@ urls:
 tags:
   - "Bacteriophage"
   - "Taxonomy"
-  - "High Performance Computing"
+  - "HPC"
   - "Bash"
 ---
 

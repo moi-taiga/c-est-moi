@@ -10,7 +10,7 @@ urls:
   paper: "https://doi.org/10.1038/s41437-023-00591-z"
 tags:
   - "Methylomics"
-  - "High Performance Computing"
+  - "HPC"
   - "Bash"
 ---
 
