@@ -6,7 +6,9 @@ Shared instructions and skills for AI coding agents working on this repo (GitHub
 .agents/
 ├── instructions/          # Rules agents should always follow
 │   ├── british-english.md
-│   └── contact-form.md
+│   ├── contact-form.md
+│   ├── i18n.md
+│   └── pr-previews.md
 └── skills/                # Reusable task instructions (add as needed)
 ```
 

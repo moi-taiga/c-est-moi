@@ -3,25 +3,36 @@ import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { defaultLang, langs, localeInfo, type Lang } from '../i18n/config';
+import { alternateUrls, localeUrl, pathWithoutLocale, useTranslations } from '../i18n/utils';
 
 export interface Props {
   title: string;
   description?: string;
   image?: string;
+  /** Language of the page. Defaults to English. */
+  lang?: Lang;
+  /**
+   * Language-neutral path used for the language toggle and hreflang links, e.g. 'projects/'.
+   * Defaults to the current page. The 404 page sets '' so the toggle points at the home pages.
+   */
+  localePath?: string;
   /** Ask search engines not to index this page (e.g. the 404 page). */
   noindex?: boolean;
 }
 
-const {
-  title,
-  description = "Moi's personal site: computational biologist, research software engineer and climbing instructor. Projects, CV, climbing and blog.",
-  image = "/og/default-og.jpg",
-  noindex = false,
-} = Astro.props;
+const { title, description, image = '/og/default-og.jpg', lang = defaultLang, localePath, noindex = false } =
+  Astro.props;
+const t = useTranslations(lang);
+const pageDescription = description ?? t('site.description');
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const basePath = import.meta.env.BASE_URL;
 const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
-const homeURL = new URL(baseUrl, Astro.site);
+const homeURL = new URL(localeUrl(lang), Astro.site);
+
+// The same page in every language, for the toggle and for search engines
+const alternates = alternateUrls(localePath ?? pathWithoutLocale(Astro.url.pathname));
+const showAlternates = !noindex;
 
 // Structured data so search engines know who the site is about
 const personSchema = {
@@ -29,7 +40,7 @@ const personSchema = {
   '@type': 'Person',
   name: 'Moi',
   url: homeURL.href,
-  jobTitle: 'Computational Biologist',
+  jobTitle: t('site.jobTitle'),
   sameAs: [
     'https://github.com/moi-taiga',
     'https://scholar.google.com/citations?user=GW4LV6YAAAAJ',
@@ -38,10 +49,10 @@ const personSchema = {
 ---
 
 <!DOCTYPE html>
-<html lang="en" class="h-full">
+<html lang={lang} class="h-full">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
+    <meta name="description" content={pageDescription} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon.svg`} />
     <link rel="sitemap" href={`${baseUrl}sitemap-index.xml`} />
@@ -51,18 +62,28 @@ const personSchema = {
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
 
+    <!-- The same page in other languages -->
+    {showAlternates && langs.map((code) => (
+      <link rel="alternate" hreflang={code} href={new URL(alternates[code], Astro.site)} />
+    ))}
+    {showAlternates && <link rel="alternate" hreflang="x-default" href={new URL(alternates[defaultLang], Astro.site)} />}
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:locale" content={localeInfo[lang].ogLocale} />
+    {langs.filter((code) => code !== lang).map((code) => (
+      <meta property="og:locale:alternate" content={localeInfo[code].ogLocale} />
+    ))}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={new URL(image, Astro.site)} />
 
     <!-- Structured Data -->
@@ -72,11 +93,11 @@ const personSchema = {
   </head>
   <body class="h-full text-gray-900 antialiased">
     <div class="min-h-full flex flex-col">
-      <Header />
+      <Header lang={lang} alternates={alternates} />
       <main class="flex-1">
         <slot />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
   </body>
 </html>

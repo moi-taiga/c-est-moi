@@ -1,6 +1,6 @@
 # British English
 
-All written content on this site uses **British English**. This applies to anything a reader will see, including:
+All English content on this site uses **British English**. Translations into other languages follow that language's own conventions (see [`i18n.md`](i18n.md)). This applies to anything a reader will see, including:
 
 - Markdown in `src/content/` (blog posts and projects)
 - Visible text in `src/` (page copy, headings, buttons, navigation, alt text, meta descriptions)

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getSortedProjects } from '../lib/projects';
+import type { Lang } from '../i18n/config';
+import { home } from '../i18n/pages/home';
+import { localeUrl } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = home[lang];
+
+const projects = await getSortedProjects();
+const featuredProjects = projects.slice(0, 3);
+---
+
+<BaseLayout title={copy.title} lang={lang}>
+  <HeroSection lang={lang} />
+  
+  <!-- Brief Intro Section -->
+  <section class="py-20">
+    <div class="container-custom">
+      <div class="surface-soft mx-auto max-w-4xl px-8 py-12 text-center md:px-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">{copy.welcome.heading}</h2>
+        <p class="text-lg text-gray-700 leading-relaxed mb-8">
+          {copy.welcome.body}
+        </p>
+        <a href={localeUrl(lang, 'contact/')}
+           class="inline-flex cursor-pointer select-none items-center justify-center rounded-full border-2 border-sage-700 bg-sage-700 px-10 py-3 text-sm font-semibold tracking-wide text-white shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-sage-800 hover:bg-sage-800 hover:shadow-xl active:translate-y-0">
+          {copy.welcome.cta}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20">
+    <div class="container-custom">
+      <div class="surface-card relative mx-auto max-w-4xl overflow-hidden px-8 py-12 md:px-12">
+        <h2 class="mb-6 text-center text-3xl font-bold text-gray-900">{copy.about.heading}</h2>
+        
+        <div class="prose prose-lg max-w-none text-gray-700">
+          <p>{copy.about.intro}</p>
+          {copy.about.sections.map(({ heading, body }) => (
+            <>
+              <h3 class="mt-10">{heading}</h3>
+              <p>{body}</p>
+            </>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Teaser -->
+  {featuredProjects.length > 0 && (
+    <section class="py-20">
+      <div class="container-custom">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h2 class="text-3xl font-bold text-gray-900 mb-2">{copy.projects.heading}</h2>
+            <p class="text-gray-600">{copy.projects.intro}</p>
+          </div>
+          <a href={localeUrl(lang, 'projects/')} class="accent-link">{copy.projects.viewAll}</a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {featuredProjects.map((project) => (
+            <ProjectCard 
+              title={project.data.title}
+              description={project.data.description}
+              image={project.data.image}
+              imageAlt={project.data.imageAlt}
+              urls={project.data.urls}
+              tags={project.data.tags}
+              status={project.data.status}
+              slug={project.id}
+              lang={lang}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -43,9 +43,11 @@ A modern, professional personal website serving as a central hub for my blog, pr
 │   ├── content/               # MARKDOWN-FIRST CONTENT
 │   │   ├── blog/              # Blog posts
 │   │   └── projects/          # Projects
+│   ├── i18n/                  # Languages, shared strings and page copy (English and Spanish)
 │   ├── layouts/               # Base page layout
-│   ├── pages/                 # Routes (one file per page)
+│   ├── pages/                 # Routes; Spanish pages are under pages/es/
 │   ├── styles/                # Global styles and Tailwind theme
+│   ├── views/                 # Page markup, shared by every language
 │   └── content.config.ts      # Frontmatter schemas for the content collections
 ├── astro.config.mjs           # Astro configuration
 ├── eslint.config.js           # ESLint configuration

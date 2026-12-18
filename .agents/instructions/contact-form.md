@@ -1,6 +1,6 @@
 # Contact form
 
-The site is hosted on **GitHub Pages**, which only serves static files and cannot process form submissions. The contact form in [`src/pages/contact.astro`](../../src/pages/contact.astro) therefore submits to **[Formspree](https://formspree.io)** (free plan), which forwards messages by email.
+The site is hosted on **GitHub Pages**, which only serves static files and cannot process form submissions. The contact form in [`src/views/ContactPage.astro`](../../src/views/ContactPage.astro) (shared by every language) therefore submits to **[Formspree](https://formspree.io)** (free plan), which forwards messages by email.
 
 ## Rules
 
@@ -13,7 +13,8 @@ The site is hosted on **GitHub Pages**, which only serves static files and canno
 
 - `action` points at Formspree, so the form still works without JavaScript (Formspree shows its own thank-you page).
 - With JavaScript, a script on the page submits with `fetch` (`Accept: application/json`) and shows an inline success or error message in `#form-status`.
-- `_subject` sets the email subject line.
+- `_subject` sets the email subject line. Each language sets its own (the Spanish form adds '(ES)') in `src/i18n/pages/contact.ts`.
+- The inline 'Sending…', success and error messages come from `data-*` attributes on the form, so they match the page's language.
 
 ## Spam protection
 

@@ -1,21 +1,37 @@
 ---
-// Header component with navigation
-const basePath = import.meta.env.BASE_URL;
-// Ensure basePath ends with slash for proper URL construction
-const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
+// Header component with navigation and the language toggle
+import { languages, langs, type Lang } from '../i18n/config';
+import { localeUrl, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** The current page in every language, for the language toggle */
+  alternates: Record<Lang, string>;
+}
+
+const { lang, alternates } = Astro.props;
+const t = useTranslations(lang);
 
 const links = [
-  { href: `${baseUrl}projects/`, label: 'Projects' },
-  { href: `${baseUrl}resume/`, label: 'CV' },
-  { href: `${baseUrl}climbing/`, label: 'Climbing' },
-  { href: `${baseUrl}blog/`, label: 'Blog' },
-  { href: `${baseUrl}contact/`, label: 'Contact' },
+  { href: localeUrl(lang, 'projects/'), label: t('nav.projects') },
+  { href: localeUrl(lang, 'resume/'), label: t('nav.cv') },
+  { href: localeUrl(lang, 'climbing/'), label: t('nav.climbing') },
+  { href: localeUrl(lang, 'blog/'), label: t('nav.blog') },
+  { href: localeUrl(lang, 'contact/'), label: t('nav.contact') },
 ];
 
 // 'page' on the exact page, 'true' inside that section (e.g. a single project)
 const pathname = Astro.url.pathname;
 const currentFor = (href: string) =>
   pathname === href ? 'page' : pathname.startsWith(href) ? 'true' : undefined;
+
+// Language toggle: short codes (EN · ES), each linking to this page in that language
+const languageLinks = langs.map((code) => ({
+  code,
+  href: alternates[code],
+  name: languages[code],
+  current: code === lang,
+}));
 ---
 
 <header class="relative border-b border-sage-200/80 bg-[rgba(248,251,244,0.88)] backdrop-blur-xl">
@@ -23,13 +39,13 @@ const currentFor = (href: string) =>
     <div class="flex items-center justify-center h-16">
       <!-- Logo -->
       <div class="shrink-0 mr-8">
-        <a href={`${baseUrl}`} class="flex items-center space-x-2 rounded-full border border-sage-200 bg-white/70 px-4 py-2 shadow-xs shadow-sage-700/10">
+        <a href={localeUrl(lang)} class="flex items-center space-x-2 rounded-full border border-sage-200 bg-white/70 px-4 py-2 shadow-xs shadow-sage-700/10">
           <span class="text-xl font-bold tracking-tight text-sage-600">Moi</span>
         </a>
       </div>
 
       <!-- Desktop Navigation -->
-      <nav aria-label="Main" class="hidden md:flex items-center space-x-8">
+      <nav aria-label={t('nav.label')} class="hidden md:flex items-center space-x-8">
         {links.map(({ href, label }) => (
           <a
             href={href}
@@ -44,13 +60,36 @@ const currentFor = (href: string) =>
         ))}
       </nav>
 
+      <!-- Desktop language toggle -->
+      <nav aria-label={t('lang.label')} class="hidden md:flex items-center gap-1.5 ml-8 pl-8 border-l border-sage-200 text-sm">
+        {languageLinks.map(({ code, href, name, current }, i) => (
+          <>
+            {i > 0 && <span class="text-gray-400" aria-hidden="true">·</span>}
+            <a
+              href={href}
+              lang={code}
+              hreflang={code}
+              title={name}
+              aria-label={name}
+              aria-current={current ? 'true' : undefined}
+              class:list={[
+                'uppercase tracking-wide transition-colors duration-200 hover:text-sage-600',
+                current ? 'font-semibold text-sage-700' : 'text-gray-600',
+              ]}
+            >
+              {code}
+            </a>
+          </>
+        ))}
+      </nav>
+
       <!-- Mobile menu button -->
       <div class="md:hidden absolute right-4">
         <button
           id="mobile-menu-button"
           type="button"
           class="text-gray-700 hover:text-sage-600 transition-colors duration-200"
-          aria-label="Menu"
+          aria-label={t('nav.menu')}
           aria-controls="mobile-menu"
           aria-expanded="false"
         >
@@ -65,8 +104,8 @@ const currentFor = (href: string) =>
     </div>
 
     <!-- Mobile Navigation -->
-    <nav id="mobile-menu" aria-label="Main" class="md:hidden hidden border-t border-sage-200 bg-white/75 backdrop-blur-xl">
-      <div class="px-2 pt-2 pb-3 space-y-1 text-center">
+    <div id="mobile-menu" class="md:hidden hidden border-t border-sage-200 bg-white/75 backdrop-blur-xl">
+      <nav aria-label={t('nav.label')} class="px-2 pt-2 pb-3 space-y-1 text-center">
         {links.map(({ href, label }) => (
           <a
             href={href}
@@ -79,8 +118,30 @@ const currentFor = (href: string) =>
             {label}
           </a>
         ))}
-      </div>
-    </nav>
+      </nav>
+
+      <!-- Mobile language toggle -->
+      <nav aria-label={t('lang.label')} class="flex items-center justify-center gap-2 border-t border-sage-200 py-3 text-sm">
+        {languageLinks.map(({ code, href, name, current }, i) => (
+          <>
+            {i > 0 && <span class="text-gray-400" aria-hidden="true">·</span>}
+            <a
+              href={href}
+              lang={code}
+              hreflang={code}
+              aria-label={name}
+              aria-current={current ? 'true' : undefined}
+              class:list={[
+                'px-2 py-1 uppercase tracking-wide transition-colors duration-200 hover:text-sage-600',
+                current ? 'font-semibold text-sage-700' : 'text-gray-600',
+              ]}
+            >
+              {code}
+            </a>
+          </>
+        ))}
+      </nav>
+    </div>
   </div>
 </header>
 

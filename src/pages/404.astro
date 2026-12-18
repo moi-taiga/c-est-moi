@@ -1,25 +1,43 @@
 ---
+// GitHub Pages serves this one 404 page for every URL, whatever the language, so it is in
+// English with a short version in each other language underneath.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultLang, langs } from '../i18n/config';
+import { notFound } from '../i18n/pages/notFound';
+import { localeUrl } from '../i18n/utils';
 
-const basePath = import.meta.env.BASE_URL;
-const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
+const copy = notFound[defaultLang];
+const otherLangs = langs.filter((lang) => lang !== defaultLang);
 ---
 
-<BaseLayout title="Page not found - Moi" description="Sorry, this page doesn't exist." noindex>
+<BaseLayout title={copy.title} description={copy.description} localePath="" noindex>
   <div class="container-custom py-24">
     <div class="surface-soft mx-auto max-w-2xl px-8 py-12 text-center md:px-12">
       <p class="mb-2 text-sm font-semibold uppercase tracking-[0.24em] text-sage-600">404</p>
-      <h1 class="mb-4 text-4xl font-bold text-gray-900">Page not found</h1>
+      <h1 class="mb-4 text-4xl font-bold text-gray-900">{copy.heading}</h1>
       <p class="mb-8 text-lg text-gray-700">
-        Sorry, this page doesn't exist or may have moved.
+        {copy.body}
       </p>
-      <a href={baseUrl} class="btn-primary">Go to the home page</a>
+      <a href={localeUrl(defaultLang)} class="btn-primary">{copy.homeLink}</a>
       <p class="mt-8 text-gray-600">
-        Or try my{' '}
-        <a href={`${baseUrl}projects/`} class="accent-link hover:underline">projects</a>,{' '}
-        <a href={`${baseUrl}resume/`} class="accent-link hover:underline">CV</a> or{' '}
-        <a href={`${baseUrl}blog/`} class="accent-link hover:underline">blog</a>.
+        {copy.tryPrefix}{' '}
+        <a href={localeUrl(defaultLang, 'projects/')} class="accent-link hover:underline">{copy.projects}</a>,{' '}
+        <a href={localeUrl(defaultLang, 'resume/')} class="accent-link hover:underline">{copy.cv}</a> {copy.or}{' '}
+        <a href={localeUrl(defaultLang, 'blog/')} class="accent-link hover:underline">{copy.blog}</a>.
       </p>
+
+      {otherLangs.map((lang) => {
+        const other = notFound[lang];
+        return (
+          <div lang={lang} class="mt-10 border-t border-sage-200 pt-8 text-gray-600">
+            <p class="font-semibold text-gray-900">{other.heading}</p>
+            <p class="mt-2">
+              {other.body}{' '}
+              <a href={localeUrl(lang)} class="accent-link hover:underline">{other.homeLink}</a>.
+            </p>
+          </div>
+        );
+      })}
     </div>
   </div>
 </BaseLayout>
