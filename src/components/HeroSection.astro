@@ -1,5 +1,7 @@
 ---
 // Hero section for Moi's personal portfolio
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/climbing/LlynIdwal-Moi.jpg';
 import type { Lang } from '../i18n/config';
 import { home } from '../i18n/pages/home';
 import { localeUrl } from '../i18n/utils';
@@ -13,16 +15,22 @@ const copy = home[lang].hero;
 ---
 
 <section class="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-sage-600">
-  <div class="absolute inset-0 z-0">
-    <div class="h-full w-full bg-[radial-gradient(circle_at_top_left,rgba(233,245,219,0.45),transparent_30%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.12),transparent_26%),linear-gradient(135deg,#718355_0%,#87986a_48%,#97a97c_100%)]"></div>
+  <div class="absolute inset-0 z-0 overflow-hidden">
+    <!--
+      The photo is drawn wider than the hero (`w-[118%]`) and anchored left, so the
+      overflow trims about 15% off its right-hand side. Use w-full to show the whole width.
+    -->
+    <Image
+      src={heroPhoto}
+      alt=""
+      widths={[640, 960, 1280, 1920, 2560]}
+      sizes="118vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-[118%] max-w-none scale-105 object-cover blur-xs"
+      style="object-position: 60% 45%"
+    />
     <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(54,64,42,0.08),rgba(54,64,42,0.58))]"></div>
-    <svg class="absolute -right-10 top-24 hidden h-72 w-72 text-white/30 xl:block" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-      <path d="M78 54L46 110L78 166" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M142 54L174 110L142 166" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M92 82H136M86 110H146M92 138H126" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-      <circle cx="154" cy="82" r="5" fill="currentColor" />
-      <circle cx="134" cy="138" r="5" fill="currentColor" />
-    </svg>
     <div class="absolute -bottom-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-sage-100/20 blur-3xl"></div>
   </div>
   

@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import lliwedd from '../assets/climbing/lliwedd-landscape.jpg';
 import type { Lang } from '../i18n/config';
 import { contact } from '../i18n/pages/contact';
 
@@ -16,6 +18,20 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/myewbbgd';
 ---
 
 <BaseLayout title={copy.title} lang={lang}>
+  <!-- Background photo, softened like the climbing page's (see the notes in ClimbingPage.astro). -->
+  <div class="pointer-events-none fixed left-0 top-0 -z-10 h-lvh w-full overflow-hidden" aria-hidden="true">
+    <Image
+      src={lliwedd}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full scale-105 object-cover blur-xs"
+      style="object-position: 60% 55%"
+    />
+    <div class="absolute inset-0 bg-sage-50/50"></div>
+  </div>
   <div class="container-custom py-16">
     <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
 

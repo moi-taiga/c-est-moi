@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import mariePanorama from '../assets/climbing/marie-elChoroo-panorama.jpg';
 import type { Lang } from '../i18n/config';
 import { blog } from '../i18n/pages/blog';
 import { formatDate, localeUrl } from '../i18n/utils';
@@ -19,6 +21,20 @@ posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
 <BaseLayout title={copy.title} lang={lang}>
+  <!-- Background photo, softened like the climbing page's (see the notes in ClimbingPage.astro). -->
+  <div class="pointer-events-none fixed left-0 top-0 -z-10 h-lvh w-full overflow-hidden" aria-hidden="true">
+    <Image
+      src={mariePanorama}
+      alt=""
+      widths={[640, 960, 1280, 1920, 2560]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full scale-105 object-cover blur-xs"
+      style="object-position: 10% 50%"
+    />
+    <div class="absolute inset-0 bg-sage-50/50"></div>
+  </div>
   <div class="container-custom py-16">
     <div class="max-w-4xl mx-auto">
       <div class="surface-soft relative mb-12 overflow-hidden px-8 py-10 md:px-10">

@@ -5,7 +5,7 @@ const en = {
   title: 'Contact - Moi',
   heading: 'Get in Touch',
   intro:
-    "Whether you want to discuss a research collaboration, ask a question about coding, or schedule a climbing session, I'd love to hear from you.",
+    'If you’d like to discuss a research collaboration, ask a question about coding or arrange a climbing session, send me a message.',
   formNote: 'Please use the contact form on this page to send your message.',
   /** Email subject line Formspree uses, so it is clear which language the form was in */
   subject: 'New message from c-est-moi.com',
@@ -25,7 +25,7 @@ export const contact: Record<Lang, typeof en> = {
     title: 'Contacto - Moi',
     heading: 'Contacta conmigo',
     intro:
-      'Si quieres hablar de una colaboración de investigación, preguntarme algo sobre programación u organizar una sesión de escalada, me encantará saber de ti.',
+      'Si quieres hablar de una colaboración de investigación, preguntarme algo sobre programación u organizar una sesión de escalada, envíame un mensaje.',
     formNote: 'Usa el formulario de esta página para enviarme tu mensaje.',
     subject: 'New message from c-est-moi.com (ES)',
     honeypot: 'No rellenes este campo si eres una persona:',

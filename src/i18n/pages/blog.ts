@@ -4,7 +4,7 @@ import type { Lang } from '../config';
 const en = {
   title: 'Blog - Moi',
   heading: 'Blog',
-  intro: 'Thoughts on coding, data science, climbing, and academia.',
+  intro: 'Notes on research, code and time in the mountains.',
   empty: 'No posts yet. Check back soon!',
   /** Shown on non-English pages, because posts are only in English */
   englishOnlyNote: '',
@@ -15,7 +15,7 @@ export const blog: Record<Lang, typeof en> = {
   es: {
     title: 'Blog - Moi',
     heading: 'Blog',
-    intro: 'Reflexiones sobre programación, ciencia de datos, escalada y el mundo académico.',
+    intro: 'Notas sobre investigación, código y tiempo en la montaña.',
     empty: 'Todavía no hay entradas. ¡Vuelve pronto!',
     englishOnlyNote: 'Las entradas del blog solo están disponibles en inglés.',
   },

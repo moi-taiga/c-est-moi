@@ -25,7 +25,7 @@ const en = {
   heading: 'CV',
   tagline: 'Computational Biologist & Research Software Engineer',
   intro:
-    'A snapshot of my education, experience, projects, and skills, from single-cell transcriptomics and machine learning to HPC and teaching research computing.',
+    'My education, experience and projects across computational biology, machine learning, HPC and research computing.',
   education: 'Education',
   experience: 'Experience',
   relatedProjects: 'Related projects:',
@@ -46,7 +46,7 @@ export const resume: Record<Lang, typeof en> = {
     heading: 'CV',
     tagline: 'Biología computacional e ingeniería de software de investigación',
     intro:
-      'Un resumen de mi formación, experiencia, proyectos y competencias: desde la transcriptómica de célula única y el aprendizaje automático hasta la HPC y la enseñanza de computación para la investigación.',
+      'Mi formación, experiencia y proyectos en biología computacional, aprendizaje automático, HPC y computación para la investigación.',
     education: 'Formación',
     experience: 'Experiencia',
     relatedProjects: 'Proyectos relacionados:',

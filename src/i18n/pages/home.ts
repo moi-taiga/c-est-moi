@@ -2,89 +2,88 @@
 import type { Lang } from '../config';
 
 const en = {
-  title: 'Moi - Computational Biologist, Research Software Engineer, Climbing Instructor',
+  title: 'Moi - Computational Biologist, Research Software Engineer, Rock Climbing Instructor',
   hero: {
-    eyebrow: 'Biology • Code • Climbing',
+    eyebrow: 'Biology • Code • Mountaineering',
     heading: "Hi, I'm Moi",
-    roles: 'Computational Biologist • Research Software Engineer • Climbing Instructor',
-    intro:
-      'I explore the intersection of data, biology, and computation, build tools to solve complex problems, and teach people how to scale cliffs safely.',
-    aboutButton: 'More About Me',
-    workButton: 'View My Work',
-    climbingButton: 'Climbing',
+    roles: 'Computational Biologist • Research Software Engineer • Rock Climbing Instructor',
+    intro: 'I build software for biological research, support research computing and teach rock climbing skills.',
+    aboutButton: 'About me',
+    workButton: 'My projects',
+    climbingButton: 'Mountaineering',
   },
   welcome: {
-    heading: 'Bridging Between Coding and Cliffs',
-    body: 'Welcome to my digital home. I spend my days developing software and models for biological research, and my evenings sharing my passion for climbing. Take a look around to see my academic path, my coding projects, and my journey on rock.',
-    cta: "Let's Connect",
+    heading: 'Research, Software and Getting Outdoors',
+    body: 'I’m a computational biologist and research software engineer building tools for reproducible biological analysis. Away from the office, I teach climbing skills and enjoy surfing.',
+    cta: 'Get in touch',
   },
   about: {
     heading: 'About Me',
-    intro: "I'm Moi, a computational biologist, research software engineer, and climbing instructor.",
+    intro: 'I’m Moi, a computational biologist, research software engineer and Rock Climbing Instructor.',
     sections: [
       {
         heading: 'Academic Background',
-        body: "I'm completing a doctorate in computational biology at the University of Southampton, developing new methods to analyse single-cell transcriptomic data with machine learning. Before that, I studied genetics at the University of Leicester.",
+        body: 'Currently, I work at Imperial College London as part of the Research Software Engineering and High Performance Computing Programme. I completed my doctorate in computational biology at the University of Southampton, where I developed machine learning methods for single-cell transcriptomic data. Before that, I studied genetics at the University of Leicester.',
       },
       {
         heading: 'Research Software',
-        body: "I design, build, and deploy research software, from R packages for single-cell trajectory modelling to generative models of gene expression. I'm currently on Imperial College London's RSE & HPC Experience Programme, and I teach R, Bash, Python, and Git on research computing courses. I'm passionate about open-source software and making research more accessible.",
+        body: 'I build research software ranging from highly parallelised HPC pipelines to generative machine learning models of gene expression. I’m currently part of Imperial College London’s RSE & HPC Experience Programme, and I have experience teaching R, Bash, Python and Git. I care about open-source software and making research tools easier to use.',
       },
       {
-        heading: 'Climbing',
-        body: "When I'm not behind a screen, you'll likely find me at the local climbing gym or crag. I instruct climbers of all levels and love the problem-solving nature of the sport.",
+        heading: 'Mountaineering',
+        body: 'When I can get away from the office, I enjoy getting outside and into the mountains. I teach the foundations of traditional climbing safety systems.',
       },
     ],
   },
   projects: {
     heading: 'Recent Projects',
-    intro: 'Some of my recent coding and data science work.',
-    viewAll: 'View All →',
+    intro: 'A few recent pieces of work.',
+    viewAll: 'All projects →',
   },
 };
 
 export const home: Record<Lang, typeof en> = {
   en,
   es: {
-    title: 'Moi - Biología computacional, ingeniería de software de investigación e instrucción de escalada',
+    title: 'Moi - Biología computacional, ingeniería de software de investigación e instrucción de escalada en roca',
     hero: {
-      eyebrow: 'Biología • Código • Escalada',
+      eyebrow: 'Biología • Código • Montañismo',
       heading: '¡Hola, soy Moi!',
-      roles: 'Biología computacional • Ingeniería de software de investigación • Instrucción de escalada',
+      roles: 'Biología computacional • Ingeniería de software de investigación • Instrucción de escalada en roca',
       intro:
-        'Exploro la intersección entre los datos, la biología y la computación, creo herramientas para resolver problemas complejos y enseño a escalar paredes de roca con seguridad.',
-      aboutButton: 'Más sobre mí',
-      workButton: 'Ver mi trabajo',
-      climbingButton: 'Escalada',
+        'Desarrollo software para la investigación biológica, doy soporte a la computación científica y enseño técnicas de escalada en roca.',
+      aboutButton: 'Sobre mí',
+      workButton: 'Mis proyectos',
+      climbingButton: 'Montañismo',
     },
     welcome: {
-      heading: 'Entre el código y la roca',
-      body: 'Te doy la bienvenida a mi rincón digital. Paso los días desarrollando software y modelos para la investigación biológica, y las tardes compartiendo mi pasión por la escalada. Echa un vistazo para conocer mi trayectoria académica, mis proyectos de programación y mi camino en la roca.',
-      cta: 'Hablemos',
+      heading: 'Investigación, software y aire libre',
+      body: 'Me dedico a la biología computacional y a la ingeniería de software de investigación, y desarrollo herramientas para análisis biológicos reproducibles. Fuera de la oficina, enseño técnicas de escalada y disfruto del surf.',
+      cta: 'Contacta conmigo',
     },
     about: {
       heading: 'Sobre mí',
       intro:
-        'Soy Moi y me dedico a la biología computacional, la ingeniería de software de investigación y la instrucción de escalada.',
+        'Soy Moi y me dedico a la biología computacional, la ingeniería de software de investigación y la instrucción de escalada en roca.',
       sections: [
         {
           heading: 'Formación académica',
-          body: 'Estoy terminando un doctorado en biología computacional en la University of Southampton, donde desarrollo nuevos métodos para analizar datos transcriptómicos de célula única con aprendizaje automático. Antes estudié genética en la University of Leicester.',
+          body: 'Actualmente trabajo en el Imperial College London, dentro del Research Software Engineering and High Performance Computing Programme. Hice el doctorado en biología computacional en la University of Southampton, donde desarrollé métodos de aprendizaje automático para datos transcriptómicos de célula única. Antes estudié genética en la University of Leicester.',
         },
         {
           heading: 'Software de investigación',
-          body: 'Diseño, desarrollo y despliego software de investigación, desde paquetes de R para modelar trayectorias de célula única hasta modelos generativos de expresión génica. Actualmente participo en el RSE & HPC Experience Programme del Imperial College London y enseño R, Bash, Python y Git en cursos de computación para la investigación. Me apasionan el software de código abierto y hacer que la investigación sea más accesible.',
+          body: 'Desarrollo software de investigación que va desde pipelines de HPC altamente paralelizados hasta modelos generativos de aprendizaje automático de la expresión génica. Actualmente formo parte del RSE & HPC Experience Programme del Imperial College London y tengo experiencia enseñando R, Bash, Python y Git. Me importan el software de código abierto y que las herramientas de investigación sean más fáciles de usar.',
         },
         {
-          heading: 'Escalada',
-          body: 'Cuando no estoy delante de una pantalla, lo más probable es que me encuentres en el rocódromo o en alguna escuela de escalada cercana. Doy clases a gente de todos los niveles y me encanta que este deporte consista, en el fondo, en resolver problemas.',
+          heading: 'Montañismo',
+          body: 'Cuando puedo escaparme de la oficina, me gusta salir al aire libre y a la montaña. Enseño los fundamentos de los sistemas de seguridad de la escalada clásica.',
         },
       ],
     },
     projects: {
       heading: 'Proyectos recientes',
-      intro: 'Algunos de mis trabajos recientes de programación y ciencia de datos.',
-      viewAll: 'Ver todos →',
+      intro: 'Algunos de mis trabajos recientes.',
+      viewAll: 'Todos los proyectos →',
     },
   },
 };
