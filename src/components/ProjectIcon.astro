@@ -1,0 +1,81 @@
+---
+// Line-art icon for a project, drawn in currentColor on a 64x64 grid.
+// Choose one per project with `icon:` in its frontmatter (src/content/projects/*.md).
+export type ProjectIconName = 'trajectory' | 'autoencoder' | 'methylation' | 'phage';
+
+export interface Props {
+  name: ProjectIconName;
+  class?: string;
+  // Stroke width in grid units. Use a heavier stroke when the icon is drawn small.
+  strokeWidth?: number;
+}
+
+const { name, class: className, strokeWidth = 3 } = Astro.props;
+const sw = strokeWidth;
+const thin = strokeWidth * 0.6;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {name === 'trajectory' && (
+    <>
+      {/* Cells along a pseudotime trajectory that branches in two, growing darker with time. */}
+      <path d="M6 52C16 51 22 46 28 38C34 29 44 17 58 12M28 38C36 42 46 47 58 50" stroke-width={sw} stroke-opacity="0.55" />
+      <g fill="currentColor" stroke="none">
+        <circle cx="9" cy="51.6" r="2" fill-opacity="0.4" />
+        <circle cx="18.5" cy="48.5" r="2.4" fill-opacity="0.55" />
+        <circle cx="28" cy="38" r="3" fill-opacity="0.7" />
+        <circle cx="39" cy="24.5" r="3.2" fill-opacity="0.85" />
+        <circle cx="51" cy="15" r="3.6" />
+        <circle cx="41" cy="44" r="3.2" fill-opacity="0.85" />
+        <circle cx="53" cy="48.8" r="3.6" />
+      </g>
+    </>
+  )}
+
+  {name === 'autoencoder' && (
+    <>
+      {/* Encoder and decoder narrowing to a two-node latent space. */}
+      <path d="M6 10L24 22V42L6 54Z" stroke-width={sw} />
+      <path d="M58 10L40 22V42L58 54Z" stroke-width={sw} />
+      <g fill="currentColor" stroke="none">
+        <circle cx="32" cy="27" r="2.6" />
+        <circle cx="32" cy="37" r="2.6" />
+      </g>
+    </>
+  )}
+
+  {name === 'methylation' && (
+    <>
+      {/* Double helix with two methyl groups. */}
+      <path d="M8 56L11.6 56.4L14.9 56.5L17.9 56.3L20.5 55.7L22.4 54.4L23.7 52.5L24.3 49.9L24.5 46.9L24.4 43.6L24 40L23.6 36.4L23.5 33.1L23.7 30.1L24.3 27.5L25.6 25.6L27.5 24.3L30.1 23.7L33.1 23.5L36.4 23.6L40 24L43.6 24.4L46.9 24.5L49.9 24.3L52.5 23.7L54.4 22.4L55.7 20.5L56.3 17.9L56.5 14.9L56.4 11.6L56 8" stroke-width={sw} />
+      <path d="M8 56L7.6 52.4L7.5 49.1L7.7 46.1L8.3 43.5L9.6 41.6L11.5 40.3L14.1 39.7L17.1 39.5L20.4 39.6L24 40L27.6 40.4L30.9 40.5L33.9 40.3L36.5 39.7L38.4 38.4L39.7 36.5L40.3 33.9L40.5 30.9L40.4 27.6L40 24L39.6 20.4L39.5 17.1L39.7 14.1L40.3 11.5L41.6 9.6L43.5 8.3L46.1 7.7L49.1 7.5L52.4 7.6L56 8" stroke-width={sw} />
+      <path d="M16.4 54.8L9.2 47.6M22.1 50.9L13.1 41.9M25.2 31.9L32.1 38.8M31.9 25.2L38.8 32.1M48.7 22.7L41.3 15.3M54.8 16.4L47.6 9.2" stroke-width={thin} stroke-opacity="0.6" />
+      <path d="M22.4 54.4L26.6 58.6M41.6 9.6L37.4 5.4" stroke-width={sw} />
+      <g fill="currentColor" stroke="none">
+        <circle cx="28.7" cy="60.7" r="2.8" />
+        <circle cx="35.3" cy="3.3" r="2.8" />
+      </g>
+    </>
+  )}
+
+  {name === 'phage' && (
+    <>
+      {/* T4 bacteriophage: elongated head, collar, striped tail sheath, baseplate and bent tail fibres. */}
+      <path d="M32 2L41 7.5V21.5L32 27L23 21.5V7.5Z" stroke-width={sw} />
+      <path d="M23 7.5L32 13L41 7.5M32 13V27" stroke-width={thin} stroke-opacity="0.6" />
+      <path d="M27 29.5H37" stroke-width={sw} />
+      <rect x="28.5" y="29.5" width="7" height="18" rx="1" stroke-width={sw} />
+      <path d="M28.5 35.5H35.5M28.5 41.5H35.5" stroke-width={thin} stroke-opacity="0.7" />
+      <path d="M24 50H40" stroke-width={sw} />
+      <path d="M26 50L15 43L7 57M29 50L20 53L14 62M38 50L49 43L57 57M35 50L44 53L50 62" stroke-width={sw} />
+    </>
+  )}
+</svg>

@@ -1,7 +1,8 @@
 ---
-title: "Generative Autoencoder for Single-Cell Transcriptomic Data"
+title: "Generative Variational Autoencoder for Single-Cell Transcriptomic Data"
 type: "tool"
 description: "Adapting a variational autoencoder from the Alan Turing Institute to scRNA-seq data, to generate novel transcriptomic profiles that could inform cell engineering experiments."
+icon: "autoencoder"
 status: "active"
 role: "Collaborative developer"
 order: 2

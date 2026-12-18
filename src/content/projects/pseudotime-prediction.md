@@ -2,6 +2,7 @@
 title: "PathPinpointR: Predicting the progression of sc-RNAseq samples through reference trajectories"
 type: "tool"
 description: "A lightweight R package for predicting and comparing positions of scRNA-seq samples along reference biological trajectories using switching-gene events."
+icon: "trajectory"
 status: "active"
 role: "Sole developer"
 order: 1

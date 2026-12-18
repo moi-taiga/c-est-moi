@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContourBackground from '../../components/ContourBackground.astro';
 import ProjectBadges from '../../components/ProjectBadges.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
+import ProjectIcon from '../../components/ProjectIcon.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, description, image, imageAlt, tags, urls, status, role } = project.data;
+const { title, description, image, imageAlt, icon, tags, urls, status, role } = project.data;
 
 const basePath = import.meta.env.BASE_URL;
 const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
@@ -32,7 +33,8 @@ const hasLinks = Boolean(urls && Object.values(urls).some(Boolean));
       </a>
 
       <!-- Header -->
-      <div class="surface-soft mb-8 px-8 py-8">
+      <div class:list={['surface-soft relative mb-8 overflow-hidden px-8 py-8', icon && 'md:pr-36']}>
+        {icon && <ProjectIcon name={icon} class="page-sketch right-6 top-6 hidden h-24 w-24 md:block" strokeWidth={2.2} />}
         {status === 'archived' && (
           <div class="flex items-center gap-3 mb-4">
             <ProjectBadges status={status} />

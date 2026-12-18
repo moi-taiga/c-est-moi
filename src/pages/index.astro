@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroSection from '../components/HeroSection.astro';
+import ContourBackground from '../components/ContourBackground.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getSortedProjects } from '../lib/projects';
 
@@ -12,6 +13,8 @@ const featuredProjects = projects.slice(0, 3);
 ---
 
 <BaseLayout title="Moi - Computational Biologist, Research Software Engineer, Climbing Instructor">
+  <!-- Fixed behind the page; the opaque hero photo covers it until you scroll past. -->
+  <ContourBackground />
   <HeroSection />
   
   <!-- Brief Intro Section -->
@@ -70,6 +73,7 @@ const featuredProjects = projects.slice(0, 3);
               title={project.data.title}
               description={project.data.description}
               image={project.data.image}
+              icon={project.data.icon}
               imageAlt={project.data.imageAlt}
               urls={project.data.urls}
               tags={project.data.tags}
