@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContourBackground from '../../components/ContourBackground.astro';
 import ProjectBadges from '../../components/ProjectBadges.astro';
 import ProjectLinks from '../../components/ProjectLinks.astro';
 import { getCollection, render } from 'astro:content';
@@ -22,6 +23,7 @@ const hasLinks = Boolean(urls && Object.values(urls).some(Boolean));
 ---
 
 <BaseLayout title={`${title} - Moi`} description={description}>
+  <ContourBackground />
   <div class="container-custom py-16">
     <div class="max-w-3xl mx-auto">
       <!-- Back link -->

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContourBackground from '../components/ContourBackground.astro';
 import { getSortedProjects } from '../lib/projects';
 
 const basePath = import.meta.env.BASE_URL;
@@ -145,6 +146,7 @@ const glued = (detail: string) => ` — ${detail}`.replaceAll(' ', ' ');
 ---
 
 <BaseLayout title="CV - Moi">
+  <ContourBackground />
   <div class="container-custom py-16">
     <div class="max-w-5xl mx-auto space-y-8">
       <div class="surface-soft relative overflow-hidden p-8 md:p-10">

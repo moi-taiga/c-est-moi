@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ContourBackground from '../components/ContourBackground.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getSortedProjects } from '../lib/projects';
 
@@ -7,6 +8,7 @@ const projects = await getSortedProjects();
 ---
 
 <BaseLayout title="Projects - Moi">
+  <ContourBackground />
   <div class="container-custom py-16">
     <div class="surface-soft relative mb-12 overflow-hidden px-8 py-10 md:px-10">
       <svg class="page-sketch right-6 top-6 hidden h-24 w-32 md:block" viewBox="0 0 140 100" fill="none" aria-hidden="true">
@@ -17,8 +19,8 @@ const projects = await getSortedProjects();
         <circle cx="100" cy="36" r="4" fill="currentColor" />
       </svg>
       <h1 class="mb-4 text-4xl font-bold text-gray-900">Projects</h1>
-      <p class="max-w-2xl text-xl text-gray-600">
-        Here is a selection of tools, resources, and apps I've built or contributed to.
+      <p class="max-w-4xl text-xl text-gray-600">
+        Here is a selection of tools and research papers I've built or contributed to.
       </p>
     </div>
 
