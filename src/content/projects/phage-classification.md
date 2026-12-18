@@ -9,6 +9,8 @@ order: 4
 urls:
   paper: "https://doi.org/10.1089/phage.2024.0050"
 tags:
+  - "Bacteriophage"
+  - "Taxonomy"
   - "High Performance Computing"
   - "Bash"
 ---

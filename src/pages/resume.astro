@@ -26,7 +26,7 @@ const education: Entry[] = [
     ],
     related: [
       { label: 'PathPinpointR', slug: 'pseudotime-prediction' },
-      { label: 'Generative variational autoencoder', slug: 'novel-gene-expression' },
+      { label: 'AffinityVAE', slug: 'novel-gene-expression' },
     ],
   },
   {
@@ -36,6 +36,10 @@ const education: Entry[] = [
     points: [
       'Focused on traditional genetics, with an introduction to R, Bash, and HPC for computational biology.',
       "Achieved over 90% in the 'Statistics in R' module.",
+    ],
+    related: [
+      { label: 'DNA methylation analysis in bees', slug: 'honey-bee-methylation' },
+      { label: 'taxMyPhage', slug: 'phage-classification' },
     ],
   },
 ];
@@ -99,17 +103,17 @@ const skills = [
   { area: 'Programming', items: 'R, Python, Bash, Git' },
   {
     area: 'High-performance computing',
-    items: 'Unix-based HPC, Slurm and PBS job schedulers, GPU model training, Conda/Mamba environments',
+    items: 'Unix-based HPC, Slurm & PBS, Parallelised Code',
   },
   { area: 'Machine learning', items: 'Machine learning development, including variational autoencoders' },
   {
     area: 'Single-cell transcriptomics',
-    items: 'Single-cell analysis and trajectory modelling with Seurat, Bioconductor, Scanpy, and AnnData',
+    items: 'DESeq2, Seurat, Scanpy, AnnData',
   },
-  { area: 'R package development', items: 'devtools, roxygen2, testthat, R CMD check' },
+  { area: 'R package development', items: 'devtools, roxygen2, usethis' },
   {
     area: 'Teaching',
-    items: 'Software Carpentry-style instruction, developing course materials, one-to-one support',
+    items: 'Software Carpentry-style instruction, developing course material, one-to-one support',
   },
 ];
 
