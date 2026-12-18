@@ -1,22 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import leadClimb from '../assets/climbing/lead-climb.jpg';
-import mountainsLandscape from '../assets/climbing/mountains-landscape.jpg';
-import mountainsPortrait from '../assets/climbing/mountains-portrait.jpg';
+import poppyRescue from '../assets/climbing/Poppy-rescue.jpg';
 
 const basePath = import.meta.env.BASE_URL;
 const baseUrl = basePath.endsWith('/') ? basePath : basePath + '/';
 
-// Background photo for this page. To try a different one, change `background` below.
-// `position` is the CSS object-position: which part of the photo stays in view
-// when it is cropped to fill the screen (horizontal %, vertical %).
-const backgrounds = {
-  leadClimb: { src: leadClimb, position: '50% 20%' },
-  mountainsLandscape: { src: mountainsLandscape, position: '57% 40%' },
-  mountainsPortrait: { src: mountainsPortrait, position: '55% 40%' },
+const background = {
+  src: poppyRescue,
+  position: '20% 60%',
 };
-const background = backgrounds.leadClimb;
 ---
 
 <BaseLayout title="Mountaineering - Moi">
