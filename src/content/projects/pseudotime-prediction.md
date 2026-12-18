@@ -15,10 +15,10 @@ tags:
   - "trajectory inference"
 ---
 
-Single-cell RNA sequencing (scRNA-seq) can show how cells change through a developmental process, but it is often difficult to place new samples on an existing trajectory.
+Single-cell RNA sequencing (scRNA-seq) can show how cells change through a developmental process, but it is often computationally intensive to place new samples on an existing trajectory.
 
-PathPinpointR (PPR) is a lightweight R package for placing query cells along reference trajectories, including trajectories from large cell atlases. It uses switching-gene events as positional markers, then assigns each cell a pseudotime value. This makes it possible to stage cells within a known process and compare how samples behave along disease or treatment trajectories.
+PathPinpointR (PPR) is a lightweight R package for placing query cells along reference trajectories built from large cell atlases. It uses switching-gene events as positional markers, then assigns each cell a pseudotime value. This makes it possible to stage cells within a known process and compare how samples behave along disease or treatment trajectories.
 
-I designed, implemented and released PathPinpointR during my doctorate.
+During my doctorate, I designed, implemented and released PathPinpointR, with guidance from my supervisor, Owen Rackham.
 
 PathPinpointR is available at [https://github.com/moi-taiga/PathPinpointR](https://github.com/moi-taiga/PathPinpointR).
