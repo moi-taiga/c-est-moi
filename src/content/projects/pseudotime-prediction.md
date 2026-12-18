@@ -12,7 +12,6 @@ urls:
 tags:
   - "R"
   - "scRNA-seq"
-  - "pseudotime"
   - "trajectory inference"
 ---
 
