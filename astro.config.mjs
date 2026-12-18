@@ -6,7 +6,9 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://c-est-moi.com',
-  base: '/c-est-moi/', // Required for GitHub Pages deployment
+  // Required for GitHub Pages deployment. PR preview builds override it with BASE_PATH
+  // (see .github/workflows/pr-preview.yml).
+  base: process.env.BASE_PATH ?? '/c-est-moi/',
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap()],
