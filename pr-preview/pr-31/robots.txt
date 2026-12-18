@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://c-est-moi.com/c-est-moi/pr-preview/pr-31/sitemap-index.xml
