@@ -10,6 +10,8 @@ const projects = defineCollection({
     description: z.string().max(200, 'Description must be 200 words or less'),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    // Line-art icon shown on the project card and page (see src/components/ProjectIcon.astro)
+    icon: z.enum(['trajectory', 'autoencoder', 'methylation', 'phage']).optional(),
     urls: z.object({
       github: z.url().optional(),
       paper: z.url().optional(),
